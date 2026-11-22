@@ -5,7 +5,12 @@ import Foundation
 
 /// Static identity of the app, shared by UI, notifications and tooling.
 enum AppInfo {
-    static let name = "Vorssaint"
+    /// The name macOS shows for this build. It is read from the bundle instead of
+    /// being hardcoded so every in-app heading that names the app follows the
+    /// identity `build.sh` stamped ("Vorssaint (lidw)" for this fork).
+    static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+        ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String
+        ?? "Vorssaint"
     static let copyright = "© 2026 Vorssaint"
     static let websiteURL = URL(string: "https://vorssaint.com")!
     static let repositoryURL = URL(string: "https://github.com/vorssaint/vorssaint-utils")!
