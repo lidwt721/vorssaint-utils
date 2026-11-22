@@ -10,11 +10,10 @@ import CryptoKit
 enum FanControlIdentifiers {
     static let teamID = "3D485NHW29"
 
-    #if VORSSAINT_DEVELOPMENT
-    static let appBundleID = "com.vorssaint.utils.dev"
-    #else
-    static let appBundleID = "com.vorssaint.utils"
-    #endif
+    /// This fork ships under its own id, so the helper's label, its launchd job
+    /// and both code requirements all derive from it. `build.sh` rewrites the
+    /// shipped plist from the official id to this one.
+    static let appBundleID = "com.vorssaint.utils.lidw"
 
     static let helperID = "\(appBundleID).fan-control"
     static let plistName = "\(helperID).plist"

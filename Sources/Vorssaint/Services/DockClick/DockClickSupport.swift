@@ -51,6 +51,7 @@ enum DockClickSupport {
     /// Neither is ever a valid target for the other's global Dock click tap.
     static func isOwnBundleIdentifier(_ bundleIdentifier: String?) -> Bool {
         bundleIdentifier == "com.vorssaint.utils"
+            || bundleIdentifier == "com.vorssaint.utils.lidw"
             || bundleIdentifier == "com.vorssaint.utils.dev"
     }
 

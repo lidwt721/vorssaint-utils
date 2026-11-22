@@ -108,6 +108,7 @@ enum QuickTogglesSupport {
     /// to finish the pass from here.
     static let vorssaintBundleIdentifiers = [
         "com.vorssaint.utils",
+        "com.vorssaint.utils.lidw",
         "com.vorssaint.utils.dev",
     ]
 
