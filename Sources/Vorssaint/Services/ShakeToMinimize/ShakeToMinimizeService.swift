@@ -30,7 +30,8 @@ final class ShakeToMinimizeService {
     private init() {}
 
     func syncWithPreferences() {
-        let wanted = UserDefaults.standard.bool(forKey: DefaultsKey.shakeToMinimizeOthers)
+        let wanted = AppFeature.switcher.isAvailable
+            && UserDefaults.standard.bool(forKey: DefaultsKey.shakeToMinimizeOthers)
             && Permissions.shared.accessibility
         if wanted { start() } else { stop() }
     }

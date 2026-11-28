@@ -101,7 +101,7 @@ enum DefaultsKey {
     static let middleClickExceptions = "middleClickExceptions"
     static let superKeyExceptions = "superKeyExceptions"
     static let switcherEnabled = "switcherEnabled"
-    // 拖动窗口摇晃时，把同一屏幕上的其他窗口最小化到程序坞。
+    // Shaking a dragged window minimizes the other windows on its display.
     static let shakeToMinimizeOthers = "shakeToMinimizeOthers"
     static let switcherTakeOverSystemShortcuts = "switcherTakeOverSystemShortcuts"
     // Machine state, never exported: the system shortcuts this process owns,

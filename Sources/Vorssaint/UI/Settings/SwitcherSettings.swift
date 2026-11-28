@@ -68,17 +68,7 @@ struct SwitcherSettings: View {
                         .settingsSectionAnchor(.switcher, cornerRadius: 16)
                     switcherOptionsCard
                         .disabled(!switcherEnabled)
-                }
-                SettingsCard(title: "窗口摇晃") {
-                    SettingsRow(symbol: "waveform.path",
-                                title: "摇晃窗口最小化其他窗口",
-                                caption: "按住窗口左右摇晃，把同一屏幕上的其他窗口收进程序坞。") {
-                        Toggle("", isOn: $shakeToMinimizeOthers)
-                            .labelsHidden()
-                            .onChange(of: shakeToMinimizeOthers) { _, _ in
-                                ShakeToMinimizeService.shared.syncWithPreferences()
-                            }
-                    }
+                    shakeCard
                 }
                 if AppFeature.switcher.isAvailable {
                     WindowPreviewsCard(sizeKey: DefaultsKey.switcherPreviewSize,
@@ -332,6 +322,22 @@ struct SwitcherSettings: View {
             // before the redesign; the card's disabled state stops here.
             SwitcherAppRulesList()
                 .environment(\.isEnabled, true)
+        }
+    }
+
+    /// Aero Shake as an option of the switcher's window handling: it shares
+    /// the Accessibility grant and the same window vocabulary as the card
+    /// above, but reads the pointer instead of any switcher state.
+    private var shakeCard: some View {
+        let text = ShakeToMinimizeStrings.localized(l10n.language)
+        return SettingsCard(title: text.title) {
+            SettingsRow(symbol: "waveform.path", title: text.enable, caption: text.caption) {
+                Toggle(text.enable, isOn: $shakeToMinimizeOthers)
+                    .labelsHidden()
+                    .onChange(of: shakeToMinimizeOthers) { _, _ in
+                        ShakeToMinimizeService.shared.syncWithPreferences()
+                    }
+            }
         }
     }
 
