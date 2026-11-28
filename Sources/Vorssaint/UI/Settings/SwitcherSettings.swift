@@ -12,6 +12,7 @@ struct SwitcherSettings: View {
     @ObservedObject private var secureInput = SecureInputMonitor.shared
     @State private var switcherCoversSecureInput = AppSwitcher.shared.coversSecureInput
     @AppStorage(DefaultsKey.switcherEnabled) private var switcherEnabled = true
+    @AppStorage(DefaultsKey.shakeToMinimizeOthers) private var shakeToMinimizeOthers = true
     @AppStorage(DefaultsKey.switcherShortcut) private var switcherShortcutStorage = GlobalShortcut.switcherDefault.storageValue
     @AppStorage(DefaultsKey.switcherAllWindowsShortcutEnabled) private var allWindowsShortcutEnabled = false
     @AppStorage(DefaultsKey.switcherTakeOverSystemShortcuts) private var switcherTakeOverSystemShortcuts = false
@@ -67,6 +68,17 @@ struct SwitcherSettings: View {
                         .settingsSectionAnchor(.switcher, cornerRadius: 16)
                     switcherOptionsCard
                         .disabled(!switcherEnabled)
+                }
+                SettingsCard(title: "窗口摇晃") {
+                    SettingsRow(symbol: "waveform.path",
+                                title: "摇晃窗口最小化其他窗口",
+                                caption: "按住窗口左右摇晃，把同一屏幕上的其他窗口收进程序坞。") {
+                        Toggle("", isOn: $shakeToMinimizeOthers)
+                            .labelsHidden()
+                            .onChange(of: shakeToMinimizeOthers) { _, _ in
+                                ShakeToMinimizeService.shared.syncWithPreferences()
+                            }
+                    }
                 }
                 if AppFeature.switcher.isAvailable {
                     WindowPreviewsCard(sizeKey: DefaultsKey.switcherPreviewSize,

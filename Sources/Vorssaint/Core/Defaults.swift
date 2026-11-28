@@ -101,6 +101,8 @@ enum DefaultsKey {
     static let middleClickExceptions = "middleClickExceptions"
     static let superKeyExceptions = "superKeyExceptions"
     static let switcherEnabled = "switcherEnabled"
+    // 拖动窗口摇晃时，把同一屏幕上的其他窗口最小化到程序坞。
+    static let shakeToMinimizeOthers = "shakeToMinimizeOthers"
     static let switcherTakeOverSystemShortcuts = "switcherTakeOverSystemShortcuts"
     // Machine state, never exported: the system shortcuts this process owns,
     // so a launch after a crash can restore them. The switcher-only key is
@@ -1327,6 +1329,7 @@ enum Defaults {
         DefaultsKey.middleClickExceptions: [String](),
         DefaultsKey.superKeyExceptions: [String](),
         DefaultsKey.switcherEnabled: true,
+        DefaultsKey.shakeToMinimizeOthers: true,
         DefaultsKey.switcherTakeOverSystemShortcuts: false,
         DefaultsKey.switcherShortcut: "command:48",
         DefaultsKey.switcherWindowShortcut: GlobalShortcut.switcherWindowDefault.storageValue,
